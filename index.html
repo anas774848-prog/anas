@@ -1,0 +1,260 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>القيادة أنس - هاكر أخلاقي</title>
+<style>
+*{box-sizing:border-box;font-family: Segoe UI ,Tahoma,sans-serif}
+body{margin:0;background:#050a12;color:#fff}
+header{background:#071426;padding:16px 20px;border-bottom:2px solid #00ff88;display:flex;justify-content:space-between;align-items:center;position:sticky;top:0;z-index:99}
+header a{color:#00ff88;text-decoration:none;font-weight:bold;font-size:20px}
+header a span{color:#fff}
+.contact-top{display:flex;gap:8px}
+.contact-top a{font-size:13px;padding:8px 12px;border-radius:20px;color:#fff !important;text-decoration:none}
+.wa{background:#25D366}.tg{background:#0088cc}
+.container{max-width:1100px;margin:auto;padding:20px}
+.page{display:none}.page:target{display:block}
+#home{display:block}body:has(.page:target) #home{display:none}
+.stickers{text-align:center;font-size:42px;letter-spacing:8px;margin:10px 0}
+.stickers span{display:inline-block;animation:float 2s ease-in-out infinite}
+.stickers span:nth-child(2){animation-delay:.3s}.stickers span:nth-child(3){animation-delay:.6s}.stickers span:nth-child(4){animation-delay:.9s}.stickers span:nth-child(5){animation-delay:1.2s}
+@keyframes float{0%,100%{transform:translateY(0) rotate(-5deg) scale(1)}50%{transform:translateY(-12px) rotate(5deg) scale(1.15)}}
+@keyframes pulse{0%,100%{transform:scale(1)}50%{transform:scale(1.1)}}
+.hack-banner{background:linear-gradient(90deg,#0d2137,#1a0033,#0d2137);border:1px solid #00ff88;border-radius:18px;padding:18px;text-align:center;margin:15px 0}
+.hack-banner .big{font-size:38px;animation:pulse 1.5s infinite;display:block}
+.card{background:#0d2137;border:1px solid #1e3a5c;border-radius:18px;padding:22px;text-align:center;margin:12px 0}
+.card .icon{font-size:48px;animation:float 2.5s infinite;display:block}
+.card p{color:#a8c0d8;line-height:1.7}
+.enter{display:block;background:#00ff88;color:#000;padding:14px;border-radius:25px;font-weight:bold;text-decoration:none;margin-top:12px}
+.back{display:inline-block;background:#1a2f45;color:#fff;padding:12px 20px;border-radius:20px;text-decoration:none;margin-bottom:15px}
+details{background:#0a1726;border:1px solid #1e3a5c;border-radius:16px;padding:16px;margin:12px 0;cursor:pointer}
+summary{font-weight:bold;font-size:17px;line-height:1.8;cursor:pointer}summary b{color:#00ff88}
+details p{line-height:2;color:#d6e2ee}
+details a{display:block;background:#ff0000;color:#fff;padding:13px;border-radius:12px;text-decoration:none;font-weight:bold;text-align:center;margin-top:10px}
+.contact-box{background:#0d2137;border:2px solid #00ff88;border-radius:18px;padding:20px;text-align:center;margin:20px 0}
+.contact-box a{display:block;padding:14px;border-radius:25px;color:#fff;text-decoration:none;font-weight:bold;margin:10px 0;font-size:17px}
+footer{text-align:center;padding:20px;color:#7d97ad}
+.profile img{width:180px;height:180px;object-fit:cover;border-radius:50%;border:3px solid #00ff88}
+</style>
+</head>
+<body>
+<header><a href="#">🛡️ القيادة <span>أنس</span></a><div class="contact-top"><a class="wa" href="https://wa.me/message/WVAF47UINKBMB1" target="_blank">💬 واتساب</a><a class="tg" href="https://t.me/AnasAl7856" target="_blank">✈️ تليجرام</a></div></header>
+<div class="container">
+
+<!-- البحث -->
+<input id="search" onkeyup="searchLesson()" placeholder="🔍 ابحث عن أي درس... مثلا SQL" style="width:100%;padding:14px;border-radius:25px;border:2px solid #00ff88;background:#0a1726;color:#fff;font-size:16px;margin:10px 0">
+
+<!-- شريط التقدم -->
+<div style="background:#0d2137;border:1px solid #00ff88;border-radius:15px;padding:15px;text-align:center;margin:10px 0">
+<b>🏆 تقدمك: <span id="count">0</span> / 100 درس</b>
+<div style="background:#071426;height:14px;border-radius:20px;margin-top:10px;overflow:hidden"><div id="bar" style="width:0%;height:100%;background:#00ff88"></div></div>
+<div id="certBox" style="display:none;margin-top:12px"><input id="certName" placeholder="اكتب اسمك للشهادة" style="padding:10px;border-radius:20px;border:1px solid #00ff88;background:#071426;color:#fff;width:70%"><button onclick="makeCert()" style="background:#FFD700;border:none;padding:10px 15px;border-radius:20px;font-weight:bold;margin-right:5px">🎓 طلع شهادتي</button></div>
+<button onclick="localStorage.clear();location.reload()" style="background:#ff3333;color:#fff;border:none;padding:8px 15px;border-radius:20px;margin-top:10px">تصفير التقدم</button>
+</div>
+
+<div id="home">
+<div class="stickers"><span>💀</span><span>👾</span><span>🕵️‍♂️</span><span>🔓</span><span>💻</span></div>
+
+<!-- صورتك الاحترافية -->
+<div class="profile" style="text-align:center;background:#0d2137;border:2px solid #00ff88;border-radius:20px;padding:20px;margin:15px 0">
+<img src="anas.jpg" alt="القيادة أنس">
+<h2 style="margin:10px 0 5px">👨‍💻 القيادة أنس</h2>
+<p style="color:#a8c0d8;margin:0">هاكر أخلاقي | Ethical Hacker</p>
+<p style="color:#00ff88;font-weight:bold;margin:8px 0">أمن سيبراني • اختراق أخلاقي • 100 درس • حماية</p>
+<p style="font-size:28px;margin:10px 0">💀 👾 🔓 🕵️ 💻</p>
+</div>
+
+<div class="hack-banner"><span class="big">👨‍💻🔥💀</span><h2>أنا أنس - هاكر أخلاقي</h2><p style="color:#a8c0d8">100 درس مهم بس، بدون حشو. كل درس شرح كامل + فيديو.</p></div>
+
+<div class="contact-box"><h3>📞 تواصل معي مباشرة</h3><p style="color:#a8c0d8">عندك سؤال؟ تبغى مساعدة؟ راسلني</p><a style="background:#25D366" href="https://wa.me/message/WVAF47UINKBMB1" target="_blank">💬 واتساب - اضغط هنا</a><a style="background:#0088cc" href="https://t.me/AnasAl7856" target="_blank">✈️ تليجرام - @AnasAl7856</a></div>
+
+<div class="card"><span class="icon">🌐💀</span><h3>أمن الشبكات</h3><p>أهم 10 دروس تحمي شبكتك.</p><a class="enter" href="#network">10 دروس مهمة • دخول →</a></div>
+<div class="card"><span class="icon">💻👾</span><h3>أمن التطبيقات</h3><p>OWASP و SQL و XSS.</p><a class="enter" href="#app">10 دروس مهمة • دخول →</a></div>
+<div class="card"><span class="icon">🔐🕵️</span><h3>أمن المعلومات</h3><p>التشفير وكلمات المرور.</p><a class="enter" href="#info">10 دروس مهمة • دخول →</a></div>
+<div class="card"><span class="icon">🎯🔓</span><h3>الاختراق الأخلاقي</h3><p>Kali و Metasploit.</p><a class="enter" href="#hacking">10 دروس مهمة • دخول →</a></div>
+<div class="card"><span class="icon">🔍💀</span><h3>التحليل الجنائي</h3><p>تتبع الأدلة.</p><a class="enter" href="#forensics">10 دروس مهمة • دخول →</a></div>
+<div class="card"><span class="icon">🚨👾</span><h3>الاستجابة للحوادث</h3><p>إذا اخترقت ماذا تفعل؟</p><a class="enter" href="#incident">10 دروس مهمة • دخول →</a></div>
+<div class="card"><span class="icon">☁️🔐</span><h3>أمن السحابة</h3><p>AWS و Azure.</p><a class="enter" href="#cloud">10 دروس مهمة • دخول →</a></div>
+<div class="card"><span class="icon">📱💀</span><h3>إنترنت الأشياء</h3><p>كاميرات وبيت ذكي.</p><a class="enter" href="#iot">10 دروس مهمة • دخول →</a></div>
+<div class="card"><span class="icon">🤖👾</span><h3>الذكاء الاصطناعي</h3><p>Deepfake و Prompt Injection.</p><a class="enter" href="#ai">10 دروس مهمة • دخول →</a></div>
+<div class="card"><span class="icon">🎓🕵️</span><h3>التوعية والشهادات</h3><p>التصيد والوظائف.</p><a class="enter" href="#awareness">10 دروس مهمة • دخول →</a></div>
+</div>
+
+<!-- 1 شبكات -->
+<div id="network" class="page"><a class="back" href="#">← الرجوع</a><div class="stickers"><span>🌐</span><span>💀</span><span>🔓</span></div><h2>🌐 أمن الشبكات - 10 دروس</h2>
+<details><summary><b>الدرس 1:</b> ما هي الشبكات؟ وكيف يخترقها الهاكر؟</summary><p><b>الشرح الكامل:</b> الشبكة ربط أجهزة لتبادل البيانات. الهاكر يدخل من أضعف نقطة: راوتر بكلمة افتراضية، واي فاي مفتوح، منفذ مفتوح. <b>الحماية:</b> غيّر كلمة admin، فعّل WPA3، أغلق المنافذ.</p><a href="https://youtu.be/3Kq1MIfTWCE" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 2:</b> عنوان IP - كيف يعرف الهاكر موقعك؟</summary><p><b>الشرح الكامل:</b> IP هو عنوان جهازك، منه يعرف الهاكر دولتك ومزود الخدمة. لا تنشر IP الخاص بك. <b>الحماية:</b> VPN موثوق يخفي IP.</p><a href="https://youtu.be/inWWhr5tnEA" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 3:</b> DNS - كيف يرسلك الهاكر لموقع مزور؟</summary><p><b>الشرح الكامل:</b> DNS يحول الاسم إلى IP. الهاكر يسمم DNS ويرسلك لموقع يشبه البنك ويسرق كلمتك. <b>الحماية:</b> استخدم 1.1.1.1 وفعّل DNS over HTTPS.</p><a href="https://youtu.be/XgV4c4zN5s8" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 4:</b> الجدار الناري Firewall</summary><p><b>الشرح الكامل:</b> حارس يمنع المشبوه ويسمح للمسموح. القاعدة: امنع الكل ثم اسمح للمهم فقط. تأكد أنه مفعّل في الويندوز والراوتر.</p><a href="https://youtu.be/3Kq1MIfTWCE" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 5:</b> VPN - متى ينفع ومتى يضرك؟</summary><p><b>الشرح الكامل:</b> VPN نفق مشفر يخفي نشاطك. VPN مجاني مجهول قد يبيع بياناتك. اختر شركة موثوقة، ولا تستخدم VPN مجاني لحسابات بنكية.</p><a href="https://youtu.be/fNzpcB7ODxQ" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 6:</b> Wireshark - شوف من يسرق بياناتك</summary><p><b>الشرح الكامل:</b> أداة تراقب الترافيك. بها تشوف كل جهاز يرسل ويستقبل في شبكتك. جربها على شبكتك الخاصة فقط.</p><a href="https://youtu.be/s7wmiS2mSXY" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 7:</b> Nmap - افحص شبكتك قبل الهاكر</summary><p><b>الشرح الكامل:</b> أداة فحص المنافذ والأجهزة. اكتب nmap وشوف كم جهاز متصل وكم منفذ مفتوح. أي منفذ مفتوح بدون داعي أغلقه فوراً.</p><a href="https://youtu.be/inWWhr5tnEA" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 8:</b> Man in the Middle في الواي فاي العام</summary><p><b>الشرح الكامل:</b> الهاكر يجلس بينك وبين الموقع في مقهى ويسرق كلماتك. <b>الحماية:</b> لا تدخل بنك في واي فاي عام، استخدم بيانات جوالك أو VPN.</p><a href="https://youtu.be/3Kq1MIfTWCE" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 9:</b> حماية الواي فاي - كلمة 8 أرقام تُكسر في دقائق</summary><p><b>الشرح الكامل:</b> 12345678 تُكسر بسرعة. اجعل كلمتك 16 حرف فيها حروف ورموز، فعّل WPA3، أطفئ WPS.</p><a href="https://youtu.be/fNzpcB7ODxQ" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 10:</b> DDoS - كيف يطفي الهاكر موقعك؟</summary><p><b>الشرح الكامل:</b> إغراق الموقع بطلبات وهمية حتى يطفي. <b>الحماية:</b> Cloudflare و WAF.</p><a href="https://youtu.be/s7wmiS2mSXY" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+</div>
+
+<!-- 2 تطبيقات -->
+<div id="app" class="page"><a class="back" href="#">← الرجوع</a><div class="stickers"><span>💻</span><span>👾</span><span>💀</span></div><h2>💻 أمن التطبيقات - 10 دروس</h2>
+<details><summary><b>الدرس 1:</b> OWASP Top 10 - لازم تحفظها</summary><p><b>الشرح الكامل:</b> أشهر 10 ثغرات في العالم. إذا فهمتها فهمت 90% من أمن المواقع.</p><a href="https://youtu.be/fNzpcB7ODxQ" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 2:</b> حقن SQL - دخول بدون كلمة مرور</summary><p><b>الشرح الكامل:</b> الهاكر يكتب   OR  1 = 1 في الدخول ويدخل أدمن. <b>الحماية:</b> Prepared Statements.</p><a href="https://youtu.be/s7wmiS2mSXY" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 3:</b> XSS - سكربت يسرق حسابك</summary><p><b>الشرح الكامل:</b> الهاكر يحقن سكربت، الضحية يدخل الموقع فيُسرق الكوكيز. <b>الحماية:</b> نظّف المدخلات، فعّل CSP.</p><a href="https://youtu.be/inWWhr5tnEA" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 4:</b> CSRF - يجعلك تحول فلوس بدون ما تعرف</summary><p><b>الشرح الكامل:</b> يرسل لك رابط، تضغط عليه وأنت مسجل دخول في البنك فيتم تحويل. <b>الحماية:</b> CSRF Token.</p><a href="https://youtu.be/XgV4c4zN5s8" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 5:</b> رفع الملفات - ملف صورة يتحكم بسيرفرك</summary><p><b>الشرح الكامل:</b> ترفع صورة وهي ملف PHP خبيث فيتحكم بالسيرفر. <b>الحماية:</b> افحص النوع والحجم والامتداد.</p><a href="https://youtu.be/fNzpcB7ODxQ" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 6:</b> تشفير كلمات المرور</summary><p><b>الشرح الكامل:</b> إذا خزنتها نص صريح وسُرقت القاعدة، كل الحسابات راحت. استخدم bcrypt + Salt.</p><a href="https://youtu.be/s7wmiS2mSXY" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 7:</b> IDOR - بتغيير رقم تشوف بيانات غيرك</summary><p><b>الشرح الكامل:</b> غيّر user?id=100 إلى 101 وتشوف بيانات مستخدم آخر. من أسهل الثغرات في Bug Bounty.</p><a href="https://youtu.be/fNzpcB7ODxQ" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 8:</b> Burp Suite - أداة الهاكر الأولى</summary><p><b>الشرح الكامل:</b> تعترض الطلبات وتعدلها وتكتشف الثغرات. تعلم Intercept و Repeater.</p><a href="https://youtu.be/XgV4c4zN5s8" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 9:</b> تأمين WordPress</summary><p><b>الشرح الكامل:</b> غيّر مسار الدخول، احذف الإضافات غير المستخدمة، حدّث دائماً، لا تستخدم قالب مقرصن.</p><a href="https://youtu.be/s7wmiS2mSXY" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 10:</b> كيف تكتب تقرير ثغرة وتكسب من Bug Bounty</summary><p><b>الشرح الكامل:</b> التقرير = الوصف + الخطورة + خطوات الاستغلال + فيديو + الإصلاح. ابدأ في HackerOne.</p><a href="https://youtu.be/s7wmiS2mSXY" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+</div>
+
+<!-- 3 معلومات -->
+<div id="info" class="page"><a class="back" href="#">← الرجوع</a><div class="stickers"><span>🔐</span><span>🕵️</span><span>💀</span></div><h2>🔐 أمن المعلومات - 10 دروس</h2>
+<details><summary><b>الدرس 1:</b> التشفير - كيف تحمي رسائلك؟</summary><p><b>الشرح الكامل:</b> التشفير يحول كلامك لرموز لا يفهمها إلا المستقبل. استخدم تطبيقات فيها تشفير طرف لطرف.</p><a href="https://youtu.be/3Kq1MIfTWCE" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 2:</b> Hash - كيف تُخزن كلمات المرور؟</summary><p><b>الشرح الكامل:</b> Hash يحول كلمة المرور لرمز ثابت لا يمكن عكسه. لا تستخدم MD5 القديم.</p><a href="https://youtu.be/XgV4c4zN5s8" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 3:</b> كلمة مرور قوية</summary><p><b>الشرح الكامل:</b> لا تستخدم اسمك وتاريخ ميلادك. اجعلها 16 حرف وكل حساب كلمة مختلفة. استخدم مدير كلمات مرور.</p><a href="https://youtu.be/3Kq1MIfTWCE" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 4:</b> 2FA - أقوى حماية لحسابك</summary><p><b>الشرح الكامل:</b> حتى لو سرق الهاكر كلمتك، بدون رمز هاتفك ما يدخل. فعّلها في واتساب وتليجرام وجيميل.</p><a href="https://youtu.be/fNzpcB7ODxQ" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 5:</b> النسخ الاحتياطي</summary><p><b>الشرح الكامل:</b> قاعدة 3-2-1: 3 نسخ، في مكانين، واحدة خارج البيت. إذا ضربك فدية، النسخة تنقذك.</p><a href="https://youtu.be/XgV4c4zN5s8" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 6:</b> تسريب البيانات - هل بياناتك مسربة؟</summary><p><b>الشرح الكامل:</b> اكتب إيميلك في haveibeenpwned وشوف إذا تسرب. إذا تسرب، غيّر كلمة المرور فوراً.</p><a href="https://youtu.be/inWWhr5tnEA" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 7:</b> أمن البريد</summary><p><b>الشرح الكامل:</b> لا تضغط رابط في إيميل يقول حسابك بيقفل. ادخل للموقع بنفسك من المتصفح.</p><a href="https://youtu.be/fNzpcB7ODxQ" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 8:</b> حماية الهاتف</summary><p><b>الشرح الكامل:</b> قفل بصمة + 2FA + تحديث دائم + لا تثبّت تطبيقات من خارج المتجر.</p><a href="https://youtu.be/s7wmiS2mSXY" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 9:</b> الخصوصية - فيسبوك وجوجل يعرفون عنك أكثر منك</summary><p><b>الشرح الكامل:</b> راجع إعدادات الخصوصية، أطفئ تتبع الموقع، احذف التطبيقات المتصلة التي لا تستخدمها.</p><a href="https://youtu.be/inWWhr5tnEA" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 10:</b> GDPR - حقك في حذف بياناتك</summary><p><b>الشرح الكامل:</b> من حقك تطلب من أي شركة حذف بياناتك. لا تعطِ بياناتك لأي موقع بدون داعي.</p><a href="https://youtu.be/3Kq1MIfTWCE" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+</div>
+
+<!-- 4 اختراق -->
+<div id="hacking" class="page"><a class="back" href="#">← الرجوع</a><div class="stickers"><span>🎯</span><span>🔓</span><span>👾</span></div><h2>🎯 الاختراق الأخلاقي - 10 دروس</h2>
+<details><summary><b>الدرس 1:</b> ما هو الاختراق الأخلاقي؟ وهل هو قانوني؟</summary><p><b>الشرح الكامل:</b> تختبر الأنظمة بإذن صاحبها لحمايتها. بدون إذن = جريمة حتى لو نيتك طيبة.</p><a href="https://youtu.be/3Kq1MIfTWCE" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 2:</b> Kali Linux</summary><p><b>الشرح الكامل:</b> نظام فيه 600 أداة اختراق جاهزة. ثبّته في VirtualBox.</p><a href="https://youtu.be/fNzpcB7ODxQ" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 3:</b> أوامر لينكس - بدونها ما بتتقدم</summary><p><b>الشرح الكامل:</b> تعلم ls و cd و pwd و grep و chmod. تستخدمها في كل اختبار اختراق.</p><a href="https://youtu.be/s7wmiS2mSXY" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 4:</b> جمع المعلومات - 80% من الاختراق</summary><p><b>الشرح الكامل:</b> قبل ما تهاجم، اجمع معلومات: دومين، إيميلات، موظفين، تقنيات. استخدم أدوات OSINT.</p><a href="https://youtu.be/inWWhr5tnEA" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 5:</b> Google Dorking</summary><p><b>الشرح الكامل:</b> بأوامر بحث خاصة تلاقي ملفات وكلمات مرور مكشوفة في جوجل. جربها على موقعك فقط.</p><a href="https://youtu.be/XgV4c4zN5s8" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 6:</b> Metasploit - أقوى أداة اختراق</summary><p><b>الشرح الكامل:</b> فيها ثغرات جاهزة تستغلها. تعلم msfconsole. جربها على جهاز وهمي Metasploitable.</p><a href="https://youtu.be/fNzpcB7ODxQ" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 7:</b> Hydra - تخمين كلمات المرور</summary><p><b>الشرح الكامل:</b> تجرب آلاف الكلمات في دقائق. لهذا كلمة المرور القوية مهمة.</p><a href="https://youtu.be/s7wmiS2mSXY" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 8:</b> الهندسة الاجتماعية - أخطر من أي أداة</summary><p><b>الشرح الكامل:</b> الهاكر لا يخترق الجهاز، يخترق الإنسان. لا تعطِ رمزك لأي أحد أبداً.</p><a href="https://youtu.be/inWWhr5tnEA" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 9:</b> اختراق الواي فاي - كيف يحصل؟</summary><p><b>الشرح الكامل:</b> الهاكر يلتقط المصافحة Handshake ويكسر كلمة الواي فاي الضعيفة. <b>الحماية:</b> كلمة طويلة + WPA3.</p><a href="https://youtu.be/3Kq1MIfTWCE" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 10:</b> كيف تصبح Pentester وتشتغل؟</summary><p><b>الشرح الكامل:</b> المسار: لينكس + شبكات + مواقع + TryHackMe + شهادة eJPT. ابنِ حساب LinkedIn.</p><a href="https://youtu.be/XgV4c4zN5s8" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+</div>
+
+<!-- 5 جنائي -->
+<div id="forensics" class="page"><a class="back" href="#">← الرجوع</a><div class="stickers"><span>🔍</span><span>💀</span><span>🕵️</span></div><h2>🔍 التحليل الجنائي - 10 دروس</h2>
+<details><summary><b>الدرس 1:</b> ما هو التحليل الجنائي الرقمي؟</summary><p><b>الشرح الكامل:</b> تتبع الأدلة بعد الجريمة: من دخل؟ ماذا سرق؟ متى؟ لا تعبث بالجهاز المصاب قبل حفظ نسخة.</p><a href="https://youtu.be/3Kq1MIfTWCE" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 2:</b> جمع الأدلة - أول خطأ يضيع القضية</summary><p><b>الشرح الكامل:</b> لا تطفئ الجهاز، لا تحذف شيء، صوّر الشاشة، احفظ نسخة طبق الأصل.</p><a href="https://youtu.be/fNzpcB7ODxQ" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 3:</b> استرجاع الملفات المحذوفة</summary><p><b>الشرح الكامل:</b> الحذف لا يمسح الملف فوراً. بأدوات مثل Recuva و Autopsy ترجعه.</p><a href="https://youtu.be/s7wmiS2mSXY" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 4:</b> تحليل القرص الصلب</summary><p><b>الشرح الكامل:</b> افحص الأقسام والملفات المخفية وسلة المحذوفات.</p><a href="https://youtu.be/inWWhr5tnEA" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 5:</b> تحليل الذاكرة RAM</summary><p><b>الشرح الكامل:</b> الذاكرة فيها كلمات مرور وبرامج خبيثة شغالة الآن. إذا طفيت الجهاز راحت.</p><a href="https://youtu.be/XgV4c4zN5s8" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 6:</b> Autopsy - أداة المحقق الأولى</summary><p><b>الشرح الكامل:</b> أداة مجانية تحلل القرص وتطلع الملفات المحذوفة والصور والرسائل.</p><a href="https://youtu.be/3Kq1MIfTWCE" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 7:</b> تتبع الهاكر - كيف يعرفون مكانه؟</summary><p><b>الشرح الكامل:</b> من IP والسجلات والبصمة الرقمية. الهاكر يترك خطأ واحد يكشفه دائماً.</p><a href="https://youtu.be/fNzpcB7ODxQ" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 8:</b> تحليل البرامج الضارة</summary><p><b>الشرح الكامل:</b> افتح الفيروس في بيئة معزولة Sandbox. لا تفتحه على جهازك الحقيقي أبداً.</p><a href="https://youtu.be/s7wmiS2mSXY" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 9:</b> تحليل الهاتف - رسائل وصور محذوفة</summary><p><b>الشرح الكامل:</b> الهاتف فيه كل شيء: موقعك، رسائلك، صورك. احمِ هاتفك بقفل قوي وتشفير.</p><a href="https://youtu.be/inWWhr5tnEA" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 10:</b> كتابة تقرير جنائي</summary><p><b>الشرح الكامل:</b> التقرير = ماذا وجدت؟ متى؟ كيف؟ بدليل. بدون تقرير واضح، الأدلة لا تنفع.</p><a href="https://youtu.be/XgV4c4zN5s8" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+</div>
+
+<!-- 6 حوادث -->
+<div id="incident" class="page"><a class="back" href="#">← الرجوع</a><div class="stickers"><span>🚨</span><span>💀</span><span>👾</span></div><h2>🚨 الاستجابة للحوادث - 10 دروس</h2>
+<details><summary><b>الدرس 1:</b> اخترقت؟ أول 5 دقائق تحدد كل شيء</summary><p><b>الشرح الكامل:</b> افصل الإنترنت، لا تطفئ الجهاز، صوّر الشاشة، غيّر كلمات المرور من جهاز آخر نظيف.</p><a href="https://youtu.be/3Kq1MIfTWCE" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 2:</b> احتواء الهجوم - كيف توقفه؟</summary><p><b>الشرح الكامل:</b> اعزل الجهاز المصاب عن الشبكة حتى لا ينتشر الفيروس لباقي الأجهزة.</p><a href="https://youtu.be/fNzpcB7ODxQ" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 3:</b> Ransomware - طلبوا منك فدية؟ لا تدفع</summary><p><b>الشرح الكامل:</b> لا تدفع، 80% لا يرجعون ملفاتك. استخدم النسخة الاحتياطية وبلّغ الشرطة.</p><a href="https://youtu.be/s7wmiS2mSXY" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 4:</b> اخترق حسابك؟ سوي هذي الخطوات الآن</summary><p><b>الشرح الكامل:</b> غيّر كلمة المرور، فعّل 2FA، اخرج من كل الأجهزة، نبه أصدقاءك.</p><a href="https://youtu.be/inWWhr5tnEA" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 5:</b> فريق SOC</summary><p><b>الشرح الكامل:</b> فريق يراقب التنبيهات ليل نهار. وظيفة مطلوبة جداً للمبتدئين.</p><a href="https://youtu.be/XgV4c4zN5s8" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 6:</b> SIEM - كيف يكشف الهجوم؟</summary><p><b>الشرح الكامل:</b> يجمع سجلات من كل الأجهزة ويحللها. إذا دخل شخص الساعة 3 الفجر من دولة غريبة، ينبهك.</p><a href="https://youtu.be/3Kq1MIfTWCE" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 7:</b> استعادة النظام بعد الاختراق</summary><p><b>الشرح الكامل:</b> امسح الجهاز كامل، ثبّت نظام نظيف، رجّع النسخة النظيفة فقط.</p><a href="https://youtu.be/fNzpcB7ODxQ" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 8:</b> الدروس المستفادة</summary><p><b>الشرح الكامل:</b> بعد كل حادث، اكتب: ماذا صار؟ كيف دخل؟ وكيف تمنعه المرة القادمة.</p><a href="https://youtu.be/s7wmiS2mSXY" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 9:</b> خطة طوارئ لشركتك</summary><p><b>الشرح الكامل:</b> من يتصل بمن؟ من يطفئ السيرفر؟ بدون خطة، الفوضى تكبر الخسارة.</p><a href="https://youtu.be/inWWhr5tnEA" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 10:</b> توثيق الحادث</summary><p><b>الشرح الكامل:</b> سجّل الوقت، الصور، السجلات، الخطوات. هذا التوثيق يحميك قانونياً.</p><a href="https://youtu.be/XgV4c4zN5s8" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+</div>
+
+<!-- 7 سحابة -->
+<div id="cloud" class="page"><a class="back" href="#">← الرجوع</a><div class="stickers"><span>☁️</span><span>🔐</span><span>💀</span></div><h2>☁️ أمن السحابة - 10 دروس</h2>
+<details><summary><b>الدرس 1:</b> ما هي السحابة؟ ولماذا يخترقونها؟</summary><p><b>الشرح الكامل:</b> خوادم غيرك تستأجرها. 90% من اختراقات السحابة سببها إعداد خاطئ.</p><a href="https://youtu.be/3Kq1MIfTWCE" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 2:</b> AWS - ابدأ صح</summary><p><b>الشرح الكامل:</b> فعّل 2FA للروت، لا تستخدم حساب الروت للشغل اليومي، أنشئ مستخدم IAM.</p><a href="https://youtu.be/fNzpcB7ODxQ" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 3:</b> IAM - لا تعطِ أحد صلاحيات كاملة</summary><p><b>الشرح الكامل:</b> كل موظف يأخذ صلاحية شغله فقط. إذا اخترق حساب موظف بصلاحيات كاملة، اخترقت الشركة كلها.</p><a href="https://youtu.be/s7wmiS2mSXY" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 4:</b> S3 Buckets - أشهر تسريب في العالم</summary><p><b>الشرح الكامل:</b> ملايين الملفات تسربت لأن Bucket كان عام. تأكد أن Bucket خاص.</p><a href="https://youtu.be/inWWhr5tnEA" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 5:</b> أخطاء إعداد السحابة</summary><p><b>الشرح الكامل:</b> منفذ مفتوح للعالم، كلمة مرور في الكود، مفتاح API مكشوف. راجع إعداداتك.</p><a href="https://youtu.be/XgV4c4zN5s8" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 6:</b> تشفير السحابة</summary><p><b>الشرح الكامل:</b> شفّر البيانات وهي مخزنة وهي تتحرك. بدون تشفير، أي أحد يصل للقرص يقرأ بياناتك.</p><a href="https://youtu.be/3Kq1MIfTWCE" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 7:</b> Docker Security</summary><p><b>الشرح الكامل:</b> لا تشغّل الحاوية كـ Root، حدّث الصور، لا تضع أسرار في Dockerfile.</p><a href="https://youtu.be/fNzpcB7ODxQ" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 8:</b> Kubernetes</summary><p><b>الشرح الكامل:</b> افصل بين الحاويات، حدد صلاحيات كل حاوية، راقب السجلات.</p><a href="https://youtu.be/s7wmiS2mSXY" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 9:</b> WAF - جدار ناري للمواقع السحابية</summary><p><b>الشرح الكامل:</b> يمنع SQL و XSS قبل ما توصل لموقعك. فعّله في Cloudflare أو AWS WAF.</p><a href="https://youtu.be/inWWhr5tnEA" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 10:</b> Zero Trust - لا تثق بأحد</summary><p><b>الشرح الكامل:</b> حتى لو داخل الشركة، تحقق من كل طلب. هذا مستقبل أمن السحابة.</p><a href="https://youtu.be/XgV4c4zN5s8" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+</div>
+
+<!-- 8 IoT -->
+<div id="iot" class="page"><a class="back" href="#">← الرجوع</a><div class="stickers"><span>📱</span><span>💀</span><span>👁️</span></div><h2>📱 إنترنت الأشياء - 10 دروس</h2>
+<details><summary><b>الدرس 1:</b> ما هو إنترنت الأشياء؟</summary><p><b>الشرح الكامل:</b> أي جهاز يتصل بالإنترنت: كاميرا، ثلاجة، ساعة، سيارة. كل جهاز متصل = باب محتمل للهاكر.</p><a href="https://youtu.be/3Kq1MIfTWCE" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 2:</b> اختراق الكاميرات - كيف يشوفون بيتك؟</summary><p><b>الشرح الكامل:</b> كاميرات بكلمة admin الافتراضية مكشوفة في Shodan. غيّر كلمة الكاميرا فوراً.</p><a href="https://youtu.be/fNzpcB7ODxQ" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 3:</b> حماية المنزل الذكي</summary><p><b>الشرح الكامل:</b> اعزل أجهزة البيت الذكي في شبكة ضيوف منفصلة عن شبكة حساباتك البنكية.</p><a href="https://youtu.be/s7wmiS2mSXY" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 4:</b> Shodan - محرك بحث الهاكرز</summary><p><b>الشرح الكامل:</b> يبحث عن الأجهزة المتصلة بالإنترنت: كاميرات، راوترات، خوادم.</p><a href="https://youtu.be/inWWhr5tnEA" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 5:</b> كلمات مرور افتراضية</summary><p><b>الشرح الكامل:</b> admin/admin موجودة في كل الأجهزة. غيّرها في كل جهاز تشتريه قبل ما توصله بالإنترنت.</p><a href="https://youtu.be/XgV4c4zN5s8" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 6:</b> هجوم Mirai</summary><p><b>الشرح الكامل:</b> فيروس أصاب ملايين الكاميرات الضعيفة وحوّلها لجيش هاجم الإنترنت.</p><a href="https://youtu.be/3Kq1MIfTWCE" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 7:</b> تحديث Firmware</summary><p><b>الشرح الكامل:</b> التحديث يسد ثغرات معروفة. جهاز بدون تحديث = ثغرات مكشوفة.</p><a href="https://youtu.be/fNzpcB7ODxQ" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 8:</b> الخصوصية في IoT - من يسمعك؟</summary><p><b>الشرح الكامل:</b> مساعد صوتي، ساعة، تلفزيون ذكي، كلها تجمع. راجع إعدادات الخصوصية.</p><a href="https://youtu.be/s7wmiS2mSXY" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 9:</b> السيارات الذكية - هل تُخترق؟</summary><p><b>الشرح الكامل:</b> نعم، باحثون أوقفوا سيارة عن بعد. حدّث سيارتك، لا توصّل USB مجهول.</p><a href="https://youtu.be/inWWhr5tnEA" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 10:</b> اختبار أجهزة IoT الخاصة بك</summary><p><b>الشرح الكامل:</b> افحص أجهزتك: غيّر كلماتها، حدّثها، اعزلها، راقبها.</p><a href="https://youtu.be/XgV4c4zN5s8" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+</div>
+
+<!-- 9 AI -->
+<div id="ai" class="page"><a class="back" href="#">← الرجوع</a><div class="stickers"><span>🤖</span><span>👾</span><span>💀</span></div><h2>🤖 الذكاء الاصطناعي - 10 دروس</h2>
+<details><summary><b>الدرس 1:</b> الذكاء الاصطناعي والأمن</summary><p><b>الشرح الكامل:</b> AI يكشف الهجمات بسرعة، لكن الهاكر يستخدمه أيضاً لصنع تصيد مقنع.</p><a href="https://youtu.be/3Kq1MIfTWCE" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 2:</b> ChatGPT في الأمن</summary><p><b>الشرح الكامل:</b> اطلب منه شرح ثغرة، كتابة تقرير، تحليل سجل. لا ترسل له بيانات سرية.</p><a href="https://youtu.be/fNzpcB7ODxQ" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 3:</b> Deepfake - فيديو مزور لشخص حقيقي</summary><p><b>الشرح الكامل:</b> فيديو يظهر شخص يقول شيء لم يقله. ركز على العينين والشفاه، واتصل بالشخص نفسه وتأكد.</p><a href="https://youtu.be/s7wmiS2mSXY" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 4:</b> تزييف الصوت</summary><p><b>الشرح الكامل:</b> AI يقلد صوت أي شخص من 3 ثواني. إذا اتصل بك أحد يطلب فلوس بصوت قريبك، اقفل واتصل به بنفسك.</p><a href="https://youtu.be/inWWhr5tnEA" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 5:</b> Prompt Injection</summary><p><b>الشرح الكامل:</b> الهاكر يكتب أمر خفي يجعل الروبوت يفصح عن أسراره. إذا تبني بوت، لا تثق بمدخلات المستخدم.</p><a href="https://youtu.be/XgV4c4zN5s8" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 6:</b> كشف التصيد بالذكاء الاصطناعي</summary><p><b>الشرح الكامل:</b> AI يحلل الرابط والنص ويكشف التصيد في ثواني.</p><a href="https://youtu.be/3Kq1MIfTWCE" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 7:</b> هجمات AI</summary><p><b>الشرح الكامل:</b> يكتب رسائل تصيد مثالية بدون أخطاء، ويولد برمجيات خبيثة بسرعة.</p><a href="https://youtu.be/fNzpcB7ODxQ" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 8:</b> حماية نماذج AI الخاصة بك</summary><p><b>الشرح الكامل:</b> لا ترفع بيانات عملائك لتدريب نموذج عام. استخدم نموذج خاص.</p><a href="https://youtu.be/s7wmiS2mSXY" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 9:</b> SOAR - أتمتة الدفاع</summary><p><b>الشرح الكامل:</b> إذا وصل تنبيه، النظام يعزل الجهاز تلقائياً بدون انتظار إنسان.</p><a href="https://youtu.be/inWWhr5tnEA" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 10:</b> مستقبل الأمن مع AI</summary><p><b>الشرح الكامل:</b> AI لن يحل محل خبير الأمن، لكن خبير يستخدم AI سيحل محل خبير لا يستخدمه.</p><a href="https://youtu.be/XgV4c4zN5s8" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+</div>
+
+<!-- 10 توعية -->
+<div id="awareness" class="page"><a class="back" href="#">← الرجوع</a><div class="stickers"><span>🎓</span><span>🕵️</span><span>💀</span></div><h2>🎓 التوعية والشهادات - 10 دروس</h2>
+<details><summary><b>الدرس 1:</b> الهندسة الاجتماعية</summary><p><b>الشرح الكامل:</b> يتصل بك ويقول أنا من البنك، أعطني الرمز. البنك لا يطلب رمزك أبداً. أي أحد يطلب رمزك = نصاب.</p><a href="https://youtu.be/3Kq1MIfTWCE" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 2:</b> التصيد Phishing</summary><p><b>الشرح الكامل:</b> رسالة تقول حسابك بيقفل اضغط هنا. الرابط مزور يشبه الحقيقي. لا تضغط، ادخل للموقع بنفسك.</p><a href="https://youtu.be/fNzpcB7ODxQ" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 3:</b> واتساب المزيفة</summary><p><b>الشرح الكامل:</b> رسالة تقول صوّت لي، أو أرسل لي الرمز. هذا يسرق واتسابك. لا ترسل رمزك لأحد.</p><a href="https://youtu.be/s7wmiS2mSXY" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 4:</b> روابط خبيثة - كيف تعرف الرابط المزور؟</summary><p><b>الشرح الكامل:</b> قارن الحروف: google.com ضد g00gle.com. استخدم فاحص روابط مثل VirusTotal.</p><a href="https://youtu.be/inWWhr5tnEA" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 5:</b> ابدأ من الصفر - خطة 6 أشهر</summary><p><b>الشرح الكامل:</b> الشهر 1: شبكات، 2: لينكس، 3: مواقع، 4: TryHackMe، 5: مشروع، 6: شهادة eJPT.</p><a href="https://youtu.be/XgV4c4zN5s8" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 6:</b> شهادة Security+</summary><p><b>الشرح الكامل:</b> شهادة للمبتدئين، تفتح لك وظائف SOC. ادرسها 3 أشهر.</p><a href="https://youtu.be/3Kq1MIfTWCE" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 7:</b> شهادة CEH</summary><p><b>الشرح الكامل:</b> تعلمك أدوات الاختراق نظرياً وعملياً. جيدة للسيرة الذاتية.</p><a href="https://youtu.be/fNzpcB7ODxQ" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 8:</b> شهادة OSCP</summary><p><b>الشرح الكامل:</b> اختبارها 24 ساعة اختراق عملي. صعبة لكن من يأخذها راتبه يتضاعف.</p><a href="https://youtu.be/s7wmiS2mSXY" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 9:</b> Bug Bounty - اكسب فلوس من الثغرات</summary><p><b>الشرح الكامل:</b> ابحث عن ثغرات في شركات تسمح بذلك في HackerOne، وخذ مكافأة.</p><a href="https://youtu.be/inWWhr5tnEA" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+<details><summary><b>الدرس 10:</b> كيف تحصل على وظيفة؟</summary><p><b>الشرح الكامل:</b> تعلم أساسيات، سوي 3 مشاريع، انشرها في LinkedIn، قدم على وظائف SOC.</p><a href="https://youtu.be/XgV4c4zN5s8" target="_blank">▶ مشاهدة فيديو الدرس</a></details>
+</div>
+
+<div class="contact-box"><h3>📞 تواصل مع الهاكر أنس 👨‍💻</h3><p style="font-size:30px">💀 👾 🔓 🕵️ 💻</p><p style="color:#a8c0d8">تبغى مساعدة؟ استشارة؟ دورة؟ راسلني</p><a style="background:#25D366" href="https://wa.me/message/WVAF47UINKBMB1" target="_blank">💬 واتساب - اضغط هنا</a><a style="background:#0088cc" href="https://t.me/AnasAl7856" target="_blank">✈️ تليجرام - @AnasAl7856</a></div>
+
+<!-- مشاركة -->
+<div style="text-align:center;margin:20px 0"><a href="https://wa.me/?text=شوف%20موقع%20القيادة%20أنس%20🔥%20100%20درس%20هاكر%20أخلاقي%20مجاني" target="_blank" style="display:block;background:#25D366;color:#fff;padding:14px;border-radius:25px;text-decoration:none;font-weight:bold">📲 شارك الموقع مع أصحابك واتساب</a></div>
+
+</div>
+<footer>© 2026 القيادة أنس - 100 درس مهم 💀</footer>
+
+<script>
+function searchLesson(){
+let v=document.getElementById( search ).value.toLowerCase();
+document.querySelectorAll( details ).forEach(d=>{
+d.style.display=d.textContent.toLowerCase().includes(v)? block : none ;
+});
+}
+document.querySelectorAll( details ).forEach((d,i)=>{
+let b=document.createElement( button );
+b.textContent= ✅ تم - خلصت الدرس ;
+b.style.cssText= background:#00ff88;border:none;padding:10px;border-radius:20px;font-weight:bold;width:100%;margin-top:10px;cursor:pointer ;
+b.onclick=(e)=>{e.stopPropagation();localStorage.setItem( lesson +i, 1 );update();alert( عاش يا بطل 🔥 );};
+d.appendChild(b);
+});
+function update(){
+let done=0;
+for(let i=0;i<100;i++){if(localStorage.getItem( lesson +i))done++;}
+document.getElementById( count ).textContent=done;
+document.getElementById( bar ).style.width=done+ % ;
+if(done>=100) document.getElementById( certBox ).style.display= block ;
+}
+function makeCert(){
+let n=document.getElementById( certName ).value|| بطل الأمن ;
+let w=window.open(  );w.document.write( <div style="text-align:center;font-family:Tahoma;padding:40px;border:5px solid #00ff88"><h1>🎓 شهادة إتمام</h1><h2> +n+ </h2><p>أتم 100 درس في الأمن السيبراني</p><h3>القيادة أنس - هاكر أخلاقي</h3><button onclick="window.print()">طباعة الشهادة</button></div> );
+}
+update();
+</script>
+</body>
+</html>
